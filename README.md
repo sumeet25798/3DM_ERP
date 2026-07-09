@@ -126,5 +126,5 @@ src/
 ## Developed By
 
 Lakshya Gupta
-Software Development Intern
-3D Magic Group
+(Software Development Intern)
+
