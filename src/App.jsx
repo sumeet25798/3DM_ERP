@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
 import AddItem from "./pages/inventory/AddItem";
 import AddWarehouse from "./pages/inventory/AddWarehouse";
 import StockIn from "./pages/inventory/StockIn";
@@ -39,12 +40,15 @@ import BOM from "./pages/BOM";
 import ProductionPlanning from "./pages/ProductionPlanning";
 import Quality from "./pages/Quality";
 import Accounts from "./pages/Accounts";
+import FloatingAIButton from "./components/ai/FloatingAIButton";
+import AICopilot from "./pages/AICopilot";
 
 
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 
 function Layout() {
+  const [showCopilot, setShowCopilot] = useState(false);
   return (
     <div className="flex h-screen overflow-hidden">
 
@@ -55,6 +59,14 @@ function Layout() {
         <Header />
 
         <main className="p-6 bg-slate-100 h-[calc(100vh-80px)] overflow-y-auto">
+
+          {showCopilot ? (
+
+        <AICopilot
+            onBack={() => setShowCopilot(false)}
+        />
+
+    ) : (
 
           <Routes>
 
@@ -70,6 +82,7 @@ function Layout() {
             <Route path="/production-planning" element={<ProductionPlanning />} />
             <Route path="/quality" element={<Quality />} />
             <Route path="/accounts" element={<Accounts />} />
+           
 
 
 {/* inventory */}
@@ -196,10 +209,13 @@ function Layout() {
 />
           </Routes>
 
+)}
+
         </main>
-
       </div>
-
+<FloatingAIButton
+  onClick={() => setShowCopilot(true)}
+/>
     </div>
   );
 }
